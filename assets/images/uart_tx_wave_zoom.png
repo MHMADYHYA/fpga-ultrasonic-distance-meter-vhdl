@@ -1,0 +1,233 @@
+%!PS-Adobe-3.0
+%%Creator: Model Technology ModelSim - INTEL FPGA STARTER EDITION vsim 2020.1 Simulator 2020.02 Feb 28 2020
+
+%%Title: uart_tx_wave_zoom.png
+%%CreationDate: 2026-06-16 10:12:19 pm
+%%DocumentData: Clean8Bit
+%%DocumentNeededResources: font Helvetica
+%%Orientation: Landscape
+%%PageOrder: ascend
+%%Pages: 1
+%%EndComments
+%%BeginSetup
+%%BeginFeature: *PageSize 8.5x11.0
+<< /PageSize [612.0 792.0]
+/ImagingBBox null
+>> setpagedevice
+%%EndFeature
+%%EndSetup
+%%Page: 1 1
+gsave
+90 rotate 0.12 dup neg scale
+% dump string table
+/NP {newpath} def/SD {setdash} def/CL {setrgbcolor} def/GR {setgray} def
+/SX {exch LEdge sub XScale mul MaxLabelWidth add LMargin add LEdge LabelWidth sub add exch} def/CSX {exch dup LabelWidth gt {exch SX} {exch} ifelse} def
+/MT {SX moveto} def/LS {SX lineto stroke} def/LT {SX lineto} def/LFS {SX lineto fill stroke} def/RSS {rmoveto show stroke} def/ST {stroke} def/WT {CSX moveto dup stringwidth pop} def/TSW {pop 0 originOffset} def
+/TSE {MaxLabelWidth LabelWidth sub LMargin add 0 rmoveto neg originOffset} def/TS {-2 div originOffset CSX} def
+/MLW {stringwidth pop dup MaxLabelWidth gt {/MaxLabelWidth exch def}{pop} ifelse XS} def
+/XS {/XScale LabelWidth LMargin sub MaxLabelWidth LEdge LabelWidth sub add sub REdge LEdge sub div 1 add def} def
+/ARC {5 -2 roll SX 5 2 roll arc} def/LC {1 index stringwidth pop lt {pop ()} if} def
+/SW {stringwidth pop} def
+/ESTR {   dup 3 add string   /CurrentStr exch def   exch 0 2 index getinterval   0 1 3 index 1 sub {     dup     2 index exch get exch     CurrentStr exch 3 -1 roll put   } for   pop   dup 1 2 2 index add {     CurrentStr exch 46 put   } for   pop} def
+/LC {   exch  dup dup /CurrentStr exch def   SW 2 index gt {     CurrentStr length     dup     {       2 div cvi       3 index       CurrentStr SW       sub       dup 0 lt {         1 index         4 -1 roll         exch sub         3 1 roll       }       {         dup 5 index gt {           1 index 4 -1 roll add 3 1 roll         }         {           exit         } ifelse       } ifelse       3 index 2 index ESTR       1 index 0 eq {         exit       } if       pop     } loop     pop pop pop pop pop     CurrentStr   }   {     CurrentStr   } ifelse} def
+/XScale 1 def/MaxLabelWidth 0 def/LMargin 118 def/LEdge 1246 def/REdge 6244 def/LabelWidth 1209 def
+/Helvetica findfont [66 0 0 -66 0 0] makefont setfont
+/originOffset   currentfont   /FontBBox get 1 get   currentfont  /FontMatrix get 3 get   mul   currentfont   /FontType get   42 eq {     1000000 div   } {     neg   } ifelse def
+(System) MLW
+(/uart_tx_tb/clk) MLW
+(/uart_tx_tb/rst) MLW
+(Parallel side) MLW
+(/uart_tx_tb/par_data) MLW
+(/uart_tx_tb/start) MLW
+(Serial side) MLW
+(/uart_tx_tb/ser_tx) MLW
+(/uart_tx_tb/tx_done) MLW
+(DUT internals) MLW
+(/uart_tx_tb/dut/tx_sm) MLW
+(/uart_tx_tb/dut/clk_cnt) MLW
+(/uart_tx_tb/dut/bit_idx) MLW
+(/uart_tx_tb/dut/data_latch) MLW
+(TB checks) MLW
+(/uart_tx_tb/expected) MLW
+(/uart_tx_tb/checking) MLW
+(/uart_tx_tb/frames_ok) MLW
+% draw waveform shading
+% draw timeline
+0 0 0 CL
+(0.00 us) 9999 LC 1246 4846 WT TS RSS
+[] 0 SD
+3 setlinewidth
+0 setlinejoin
+2 setlinecap
+1248 4738 MT 1248 4775 LS
+1247 4757 MT 1249 4757 LS
+1286 4738 MT 1286 4775 LS
+1327 4738 MT 1327 4775 LS
+1367 4738 MT 1367 4775 LS
+1407 4738 MT 1407 4775 LS
+1447 4738 MT 1447 4775 LS
+1488 4738 MT 1488 4775 LS
+1528 4738 MT 1528 4775 LS
+1568 4738 MT 1568 4775 LS
+1608 4738 MT 1608 4775 LS
+1648 4711 MT 1648 4775 LS
+1688 4738 MT 1688 4775 LS
+1729 4738 MT 1729 4775 LS
+1769 4738 MT 1769 4775 LS
+1809 4738 MT 1809 4775 LS
+1849 4738 MT 1849 4775 LS
+1890 4738 MT 1890 4775 LS
+1930 4738 MT 1930 4775 LS
+1970 4738 MT 1970 4775 LS
+2010 4738 MT 2010 4775 LS
+2051 4711 MT 2051 4775 LS
+(200 us) 9999 LC 2051 4846 WT TS RSS
+2091 4738 MT 2091 4775 LS
+2132 4738 MT 2132 4775 LS
+2172 4738 MT 2172 4775 LS
+2212 4738 MT 2212 4775 LS
+2252 4738 MT 2252 4775 LS
+2293 4738 MT 2293 4775 LS
+2333 4738 MT 2333 4775 LS
+2373 4738 MT 2373 4775 LS
+2413 4738 MT 2413 4775 LS
+2453 4711 MT 2453 4775 LS
+2493 4738 MT 2493 4775 LS
+2534 4738 MT 2534 4775 LS
+2574 4738 MT 2574 4775 LS
+2614 4738 MT 2614 4775 LS
+2654 4738 MT 2654 4775 LS
+2695 4738 MT 2695 4775 LS
+2735 4738 MT 2735 4775 LS
+2775 4738 MT 2775 4775 LS
+2815 4738 MT 2815 4775 LS
+2856 4711 MT 2856 4775 LS
+(400 us) 9999 LC 2856 4846 WT TS RSS
+2896 4738 MT 2896 4775 LS
+2937 4738 MT 2937 4775 LS
+2977 4738 MT 2977 4775 LS
+3017 4738 MT 3017 4775 LS
+3057 4738 MT 3057 4775 LS
+3098 4738 MT 3098 4775 LS
+3138 4738 MT 3138 4775 LS
+3178 4738 MT 3178 4775 LS
+3218 4738 MT 3218 4775 LS
+3258 4711 MT 3258 4775 LS
+3298 4738 MT 3298 4775 LS
+3339 4738 MT 3339 4775 LS
+3379 4738 MT 3379 4775 LS
+3419 4738 MT 3419 4775 LS
+3459 4738 MT 3459 4775 LS
+3500 4738 MT 3500 4775 LS
+3540 4738 MT 3540 4775 LS
+3580 4738 MT 3580 4775 LS
+3620 4738 MT 3620 4775 LS
+3661 4711 MT 3661 4775 LS
+(600 us) 9999 LC 3661 4846 WT TS RSS
+3701 4738 MT 3701 4775 LS
+3742 4738 MT 3742 4775 LS
+3782 4738 MT 3782 4775 LS
+3822 4738 MT 3822 4775 LS
+3862 4738 MT 3862 4775 LS
+3903 4738 MT 3903 4775 LS
+3943 4738 MT 3943 4775 LS
+3983 4738 MT 3983 4775 LS
+4023 4738 MT 4023 4775 LS
+4063 4711 MT 4063 4775 LS
+4103 4738 MT 4103 4775 LS
+4144 4738 MT 4144 4775 LS
+4184 4738 MT 4184 4775 LS
+4224 4738 MT 4224 4775 LS
+4264 4738 MT 4264 4775 LS
+4305 4738 MT 4305 4775 LS
+4345 4738 MT 4345 4775 LS
+4385 4738 MT 4385 4775 LS
+4425 4738 MT 4425 4775 LS
+4466 4711 MT 4466 4775 LS
+(800 us) 9999 LC 4466 4846 WT TS RSS
+4506 4738 MT 4506 4775 LS
+4547 4738 MT 4547 4775 LS
+4587 4738 MT 4587 4775 LS
+4627 4738 MT 4627 4775 LS
+4667 4738 MT 4667 4775 LS
+4708 4738 MT 4708 4775 LS
+4748 4738 MT 4748 4775 LS
+4788 4738 MT 4788 4775 LS
+4828 4738 MT 4828 4775 LS
+4868 4711 MT 4868 4775 LS
+4908 4738 MT 4908 4775 LS
+4949 4738 MT 4949 4775 LS
+4989 4738 MT 4989 4775 LS
+5029 4738 MT 5029 4775 LS
+5069 4738 MT 5069 4775 LS
+5110 4738 MT 5110 4775 LS
+5150 4738 MT 5150 4775 LS
+5190 4738 MT 5190 4775 LS
+5230 4738 MT 5230 4775 LS
+5271 4711 MT 5271 4775 LS
+(1000 us) 9999 LC 5271 4846 WT TS RSS
+5311 4738 MT 5311 4775 LS
+5352 4738 MT 5352 4775 LS
+5392 4738 MT 5392 4775 LS
+5432 4738 MT 5432 4775 LS
+5472 4738 MT 5472 4775 LS
+5513 4738 MT 5513 4775 LS
+5553 4738 MT 5553 4775 LS
+5593 4738 MT 5593 4775 LS
+5633 4738 MT 5633 4775 LS
+5673 4711 MT 5673 4775 LS
+5713 4738 MT 5713 4775 LS
+5754 4738 MT 5754 4775 LS
+5794 4738 MT 5794 4775 LS
+5834 4738 MT 5834 4775 LS
+5874 4738 MT 5874 4775 LS
+5915 4738 MT 5915 4775 LS
+5955 4738 MT 5955 4775 LS
+5995 4738 MT 5995 4775 LS
+6035 4738 MT 6035 4775 LS
+6076 4711 MT 6076 4775 LS
+(1200 us) 9999 LC 6076 4846 WT TS RSS
+6116 4738 MT 6116 4775 LS
+6157 4738 MT 6157 4775 LS
+6197 4738 MT 6197 4775 LS
+6237 4738 MT 6237 4775 LS
+6277 4738 MT 6277 4775 LS
+6318 4738 MT 6318 4775 LS
+6358 4738 MT 6358 4775 LS
+6398 4738 MT 6398 4775 LS
+6438 4738 MT 6438 4775 LS
+6479 4711 MT 6479 4775 LS
+6519 4738 MT 6519 4775 LS
+6560 4738 MT 6560 4775 LS
+6600 4738 MT 6600 4775 LS
+6640 4738 MT 6640 4775 LS
+6680 4738 MT 6680 4775 LS
+6721 4738 MT 6721 4775 LS
+6761 4738 MT 6761 4775 LS
+6801 4738 MT 6801 4775 LS
+6841 4738 MT 6841 4775 LS
+% draw grid
+1648 118 MT 1648 4711 LS
+2051 118 MT 2051 4711 LS
+2453 118 MT 2453 4711 LS
+2856 118 MT 2856 4711 LS
+3258 118 MT 3258 4711 LS
+3661 118 MT 3661 4711 LS
+4063 118 MT 4063 4711 LS
+4466 118 MT 4466 4711 LS
+4868 118 MT 4868 4711 LS
+5271 118 MT 5271 4711 LS
+5673 118 MT 5673 4711 LS
+6076 118 MT 6076 4711 LS
+6479 118 MT 6479 4711 LS
+% draw waveforms
+(System) 9999 LC 1209 210 WT TSE RSS
+(Parallel side) 9999 LC 1209 329 WT TSE RSS
+(Serial side) 9999 LC 1209 448 WT TSE RSS
+(DUT internals) 9999 LC 1209 567 WT TSE RSS
+(TB checks) 9999 LC 1209 686 WT TSE RSS
+% draw footer
+(Entity:uart_tx_tb  Architecture:sim  Date: Tue Jun 16 22:12:19 +0300 2026   Row: 1 Page: 1) 9999 LC 118 4980 WT TSW RSS
+grestore
+showpage
+%%EOF

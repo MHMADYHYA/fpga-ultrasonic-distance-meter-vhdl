@@ -1,0 +1,141 @@
+%!PS-Adobe-3.0
+%%Creator: Model Technology ModelSim - INTEL FPGA STARTER EDITION vsim 2020.1 Simulator 2020.02 Feb 28 2020
+
+%%Title: measure_distance_tb_wave.png
+%%CreationDate: 2026-06-16 09:20:58 pm
+%%DocumentData: Clean8Bit
+%%DocumentNeededResources: font Helvetica
+%%Orientation: Landscape
+%%PageOrder: ascend
+%%Pages: 1
+%%EndComments
+%%BeginSetup
+%%BeginFeature: *PageSize 8.5x11.0
+<< /PageSize [612.0 792.0]
+/ImagingBBox null
+>> setpagedevice
+%%EndFeature
+%%EndSetup
+%%Page: 1 1
+gsave
+90 rotate 0.12 dup neg scale
+% dump string table
+/NP {newpath} def/SD {setdash} def/CL {setrgbcolor} def/GR {setgray} def
+/SX {exch LEdge sub XScale mul MaxLabelWidth add LMargin add LEdge LabelWidth sub add exch} def/CSX {exch dup LabelWidth gt {exch SX} {exch} ifelse} def
+/MT {SX moveto} def/LS {SX lineto stroke} def/LT {SX lineto} def/LFS {SX lineto fill stroke} def/RSS {rmoveto show stroke} def/ST {stroke} def/WT {CSX moveto dup stringwidth pop} def/TSW {pop 0 originOffset} def
+/TSE {MaxLabelWidth LabelWidth sub LMargin add 0 rmoveto neg originOffset} def/TS {-2 div originOffset CSX} def
+/MLW {stringwidth pop dup MaxLabelWidth gt {/MaxLabelWidth exch def}{pop} ifelse XS} def
+/XS {/XScale LabelWidth LMargin sub MaxLabelWidth LEdge LabelWidth sub add sub REdge LEdge sub div 1 add def} def
+/ARC {5 -2 roll SX 5 2 roll arc} def/LC {1 index stringwidth pop lt {pop ()} if} def
+/SW {stringwidth pop} def
+/ESTR {   dup 3 add string   /CurrentStr exch def   exch 0 2 index getinterval   0 1 3 index 1 sub {     dup     2 index exch get exch     CurrentStr exch 3 -1 roll put   } for   pop   dup 1 2 2 index add {     CurrentStr exch 46 put   } for   pop} def
+/LC {   exch  dup dup /CurrentStr exch def   SW 2 index gt {     CurrentStr length     dup     {       2 div cvi       3 index       CurrentStr SW       sub       dup 0 lt {         1 index         4 -1 roll         exch sub         3 1 roll       }       {         dup 5 index gt {           1 index 4 -1 roll add 3 1 roll         }         {           exit         } ifelse       } ifelse       3 index 2 index ESTR       1 index 0 eq {         exit       } if       pop     } loop     pop pop pop pop pop     CurrentStr   }   {     CurrentStr   } ifelse} def
+/XScale 1 def/MaxLabelWidth 0 def/LMargin 118 def/LEdge 1813 def/REdge 6244 def/LabelWidth 1776 def
+/Helvetica findfont [66 0 0 -66 0 0] makefont setfont
+/originOffset   currentfont   /FontBBox get 1 get   currentfont  /FontMatrix get 3 get   mul   currentfont   /FontType get   42 eq {     1000000 div   } {     neg   } ifelse def
+(System) MLW
+(/measure_distance_tb/clk) MLW
+(/measure_distance_tb/rst) MLW
+(Request) MLW
+(/measure_distance_tb/measure_req) MLW
+(/measure_distance_tb/ave_sel) MLW
+(Sensor) MLW
+(/measure_distance_tb/trig_out) MLW
+(/measure_distance_tb/echo) MLW
+(Result) MLW
+(/measure_distance_tb/distance) MLW
+(/measure_distance_tb/dist_valid) MLW
+(DUT internals) MLW
+(/measure_distance_tb/dut/md_sm) MLW
+(/measure_distance_tb/dut/ave_sel_lock) MLW
+(/measure_distance_tb/dut/meas_cnt) MLW
+(/measure_distance_tb/dut/sum) MLW
+(/measure_distance_tb/dut/sens_distance) MLW
+(/measure_distance_tb/dut/sens_valid) MLW
+(/measure_distance_tb/dut/trig_in) MLW
+(TB checks) MLW
+(/measure_distance_tb/trig_count) MLW
+% draw waveform shading
+% draw timeline
+0 0 0 CL
+(0.00000 ms) 9999 LC 1813 4846 WT TS RSS
+[] 0 SD
+3 setlinewidth
+0 setlinejoin
+2 setlinecap
+1847 4738 MT 1847 4775 LS
+1846 4757 MT 1848 4757 LS
+1928 4738 MT 1928 4775 LS
+2044 4738 MT 2044 4775 LS
+2159 4738 MT 2159 4775 LS
+2275 4738 MT 2275 4775 LS
+2390 4738 MT 2390 4775 LS
+2506 4738 MT 2506 4775 LS
+2621 4738 MT 2621 4775 LS
+2736 4738 MT 2736 4775 LS
+2852 4738 MT 2852 4775 LS
+2967 4711 MT 2967 4775 LS
+3082 4738 MT 3082 4775 LS
+3198 4738 MT 3198 4775 LS
+3313 4738 MT 3313 4775 LS
+3429 4738 MT 3429 4775 LS
+3544 4738 MT 3544 4775 LS
+3660 4738 MT 3660 4775 LS
+3775 4738 MT 3775 4775 LS
+3890 4738 MT 3890 4775 LS
+4006 4738 MT 4006 4775 LS
+4121 4711 MT 4121 4775 LS
+(1000 ms) 9999 LC 4121 4846 WT TS RSS
+4236 4738 MT 4236 4775 LS
+4352 4738 MT 4352 4775 LS
+4467 4738 MT 4467 4775 LS
+4583 4738 MT 4583 4775 LS
+4698 4738 MT 4698 4775 LS
+4814 4738 MT 4814 4775 LS
+4929 4738 MT 4929 4775 LS
+5044 4738 MT 5044 4775 LS
+5160 4738 MT 5160 4775 LS
+5275 4711 MT 5275 4775 LS
+5390 4738 MT 5390 4775 LS
+5506 4738 MT 5506 4775 LS
+5621 4738 MT 5621 4775 LS
+5737 4738 MT 5737 4775 LS
+5852 4738 MT 5852 4775 LS
+5968 4738 MT 5968 4775 LS
+6083 4738 MT 6083 4775 LS
+6198 4738 MT 6198 4775 LS
+6314 4738 MT 6314 4775 LS
+6429 4711 MT 6429 4775 LS
+(2000 ms) 9999 LC 6429 4846 WT TS RSS
+6544 4738 MT 6544 4775 LS
+6660 4738 MT 6660 4775 LS
+6775 4738 MT 6775 4775 LS
+6891 4738 MT 6891 4775 LS
+7006 4738 MT 7006 4775 LS
+7122 4738 MT 7122 4775 LS
+7237 4738 MT 7237 4775 LS
+7352 4738 MT 7352 4775 LS
+7468 4738 MT 7468 4775 LS
+% draw grid
+2274 118 MT 2274 4711 LS
+2736 118 MT 2736 4711 LS
+3198 118 MT 3198 4711 LS
+3659 118 MT 3659 4711 LS
+4121 118 MT 4121 4711 LS
+4583 118 MT 4583 4711 LS
+5044 118 MT 5044 4711 LS
+5506 118 MT 5506 4711 LS
+5968 118 MT 5968 4711 LS
+6429 118 MT 6429 4711 LS
+% draw waveforms
+(System) 9999 LC 1776 210 WT TSE RSS
+(Request) 9999 LC 1776 329 WT TSE RSS
+(Sensor) 9999 LC 1776 448 WT TSE RSS
+(Result) 9999 LC 1776 567 WT TSE RSS
+(DUT internals) 9999 LC 1776 686 WT TSE RSS
+(TB checks) 9999 LC 1776 805 WT TSE RSS
+% draw footer
+(Entity:measure_distance_tb  Architecture:sim  Date: Tue Jun 16 21:20:58 +0300 2026   Row: 1 Page: 1) 9999 LC 118 4980 WT TSW RSS
+grestore
+showpage
+%%EOF
