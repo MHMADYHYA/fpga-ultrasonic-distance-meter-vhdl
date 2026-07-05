@@ -46,3 +46,7 @@ VHDL, FPGA, Quartus, ModelSim, UART, 7-Segment Display
 ![uart_tx_wave_full](assets/images/uart_tx_wave_full.png)
 
 ![uart_tx_wave_zoom](assets/images/uart_tx_wave_zoom.png)
+
+## Public File Coverage
+
+See `docs/public_file_coverage.md` for the complete list of public-safe project files included and the raw/private material intentionally excluded.
