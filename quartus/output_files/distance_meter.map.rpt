@@ -1,0 +1,796 @@
+Analysis & Synthesis report for distance_meter
+Wed Jul 01 10:47:20 2026
+Quartus Prime Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |distance_meter|send_string:send_string_inst|tx_sm
+  9. State Machine - |distance_meter|send_string:send_string_inst|uart_tx:uart_tx_inst|tx_sm
+ 10. State Machine - |distance_meter|measure_distance:measure_distance_inst|md_sm
+ 11. State Machine - |distance_meter|controller:controller_inst|ctrl_sm
+ 12. Registers Removed During Synthesis
+ 13. Removed Registers Triggering Further Register Optimizations
+ 14. General Register Statistics
+ 15. Inverted Register Statistics
+ 16. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 17. Parameter Settings for User Entity Instance: synchronizer:echo_sync_inst
+ 18. Parameter Settings for User Entity Instance: synchronizer:start_measure_sync_inst
+ 19. Parameter Settings for User Entity Instance: synchronizer:mode_sync_inst
+ 20. Parameter Settings for User Entity Instance: synchronizer:ave_sel_sync_inst
+ 21. Parameter Settings for User Entity Instance: controller:controller_inst|derivative:start_derivative_inst
+ 22. Parameter Settings for User Entity Instance: controller:controller_inst|derivative:mode_derivative_inst
+ 23. Parameter Settings for User Entity Instance: send_string:send_string_inst|uart_tx:uart_tx_inst
+ 24. Port Connectivity Checks: "hex_to_7seg:hex3_inst"
+ 25. Port Connectivity Checks: "hex_to_7seg:hex2_inst"
+ 26. Port Connectivity Checks: "hex_to_7seg:hex1_inst"
+ 27. Port Connectivity Checks: "hex_to_7seg:hex0_inst"
+ 28. Port Connectivity Checks: "controller:controller_inst|bin2bcd_12bit_sync:bin2bcd_inst"
+ 29. Post-Synthesis Netlist Statistics for Top Partition
+ 30. Elapsed Time Per Partition
+ 31. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2020  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++-------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                  ;
++---------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Wed Jul 01 10:47:20 2026       ;
+; Quartus Prime Version           ; 20.1.1 Build 720 11/11/2020 SJ Lite Edition ;
+; Revision Name                   ; distance_meter                              ;
+; Top-level Entity Name           ; distance_meter                              ;
+; Family                          ; Cyclone V                                   ;
+; Logic utilization (in ALMs)     ; N/A                                         ;
+; Total registers                 ; 221                                         ;
+; Total pins                      ; 37                                          ;
+; Total virtual pins              ; 0                                           ;
+; Total block memory bits         ; 0                                           ;
+; Total DSP Blocks                ; 0                                           ;
+; Total HSSI RX PCSs              ; 0                                           ;
+; Total HSSI PMA RX Deserializers ; 0                                           ;
+; Total HSSI TX PCSs              ; 0                                           ;
+; Total HSSI PMA TX Serializers   ; 0                                           ;
+; Total PLLs                      ; 0                                           ;
+; Total DLLs                      ; 0                                           ;
++---------------------------------+---------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CGXFC5C6F27C7     ;                    ;
+; Top-level entity name                                                           ; distance_meter     ; distance_meter     ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Maximum processors allowed for parallel compilation                             ; 4                  ;                    ;
+; VHDL Show LMF Mapping Messages                                                  ; Off                ;                    ;
+; VHDL Version                                                                    ; VHDL_2008          ; VHDL_1993          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 20          ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-4         ;   0.0%      ;
++----------------------------+-------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                        ;
++------------------------------------+-----------------+-----------------+--------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path   ; Used in Netlist ; File Type       ; File Name with Absolute Path                                                               ; Library ;
++------------------------------------+-----------------+-----------------+--------------------------------------------------------------------------------------------+---------+
+; ../src/send_string_forstudents.vhd ; yes             ; User VHDL File  ; C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/send_string_forstudents.vhd ;         ;
+; ../src/controller.vhd              ; yes             ; User VHDL File  ; C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/controller.vhd              ;         ;
+; ../src/uart_tx.vhd                 ; yes             ; User VHDL File  ; C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/uart_tx.vhd                 ;         ;
+; ../src/hex_to_7seg.vhd             ; yes             ; User VHDL File  ; C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/hex_to_7seg.vhd             ;         ;
+; ../src/distance_meter_pack.vhd     ; yes             ; User VHDL File  ; C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter_pack.vhd     ;         ;
+; ../src/bin2bcd_12bit_sync.vhd      ; yes             ; User VHDL File  ; C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/bin2bcd_12bit_sync.vhd      ;         ;
+; ../src/synchronizer.vhd            ; yes             ; User VHDL File  ; C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/synchronizer.vhd            ;         ;
+; ../src/sensor_driver.vhd           ; yes             ; User VHDL File  ; C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/sensor_driver.vhd           ;         ;
+; ../src/distance_meter.vhd          ; yes             ; User VHDL File  ; C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter.vhd          ;         ;
+; ../src/derivative.vhd              ; yes             ; User VHDL File  ; C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/derivative.vhd              ;         ;
+; ../src/measure_distance.vhd        ; yes             ; User VHDL File  ; C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/measure_distance.vhd        ;         ;
++------------------------------------+-----------------+-----------------+--------------------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimate of Logic utilization (ALMs needed) ; 172       ;
+;                                             ;           ;
+; Combinational ALUT usage for logic          ; 285       ;
+;     -- 7 input functions                    ; 1         ;
+;     -- 6 input functions                    ; 52        ;
+;     -- 5 input functions                    ; 41        ;
+;     -- 4 input functions                    ; 39        ;
+;     -- <=3 input functions                  ; 152       ;
+;                                             ;           ;
+; Dedicated logic registers                   ; 221       ;
+;                                             ;           ;
+; I/O pins                                    ; 37        ;
+;                                             ;           ;
+; Total DSP Blocks                            ; 0         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; CLK~input ;
+; Maximum fan-out                             ; 221       ;
+; Total fan-out                               ; 1918      ;
+; Average fan-out                             ; 3.31      ;
++---------------------------------------------+-----------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                ;
++---------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------------------------+--------------------+--------------+
+; Compilation Hierarchy Node                  ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                     ; Entity Name        ; Library Name ;
++---------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------------------------+--------------------+--------------+
+; |distance_meter                             ; 285 (0)             ; 221 (0)                   ; 0                 ; 0          ; 37   ; 0            ; |distance_meter                                                                         ; distance_meter     ; work         ;
+;    |controller:controller_inst|             ; 63 (44)             ; 71 (47)                   ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|controller:controller_inst                                              ; controller         ; work         ;
+;       |bin2bcd_12bit_sync:bin2bcd_inst|     ; 17 (17)             ; 20 (20)                   ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|controller:controller_inst|bin2bcd_12bit_sync:bin2bcd_inst              ; bin2bcd_12bit_sync ; work         ;
+;       |derivative:mode_derivative_inst|     ; 1 (1)               ; 2 (2)                     ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|controller:controller_inst|derivative:mode_derivative_inst              ; derivative         ; work         ;
+;       |derivative:start_derivative_inst|    ; 1 (1)               ; 2 (2)                     ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|controller:controller_inst|derivative:start_derivative_inst             ; derivative         ; work         ;
+;    |hex_to_7seg:hex0_inst|                  ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|hex_to_7seg:hex0_inst                                                   ; hex_to_7seg        ; work         ;
+;    |hex_to_7seg:hex1_inst|                  ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|hex_to_7seg:hex1_inst                                                   ; hex_to_7seg        ; work         ;
+;    |hex_to_7seg:hex2_inst|                  ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|hex_to_7seg:hex2_inst                                                   ; hex_to_7seg        ; work         ;
+;    |hex_to_7seg:hex3_inst|                  ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|hex_to_7seg:hex3_inst                                                   ; hex_to_7seg        ; work         ;
+;    |measure_distance:measure_distance_inst| ; 103 (35)            ; 88 (33)                   ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|measure_distance:measure_distance_inst                                  ; measure_distance   ; work         ;
+;       |sensor_driver:sensor_driver_inst|    ; 68 (68)             ; 55 (55)                   ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|measure_distance:measure_distance_inst|sensor_driver:sensor_driver_inst ; sensor_driver      ; work         ;
+;    |send_string:send_string_inst|           ; 95 (14)             ; 54 (24)                   ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|send_string:send_string_inst                                            ; send_string        ; work         ;
+;       |uart_tx:uart_tx_inst|                ; 81 (81)             ; 30 (30)                   ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|send_string:send_string_inst|uart_tx:uart_tx_inst                       ; uart_tx            ; work         ;
+;    |synchronizer:ave_sel_sync_inst|         ; 0 (0)               ; 2 (2)                     ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|synchronizer:ave_sel_sync_inst                                          ; synchronizer       ; work         ;
+;    |synchronizer:echo_sync_inst|            ; 0 (0)               ; 2 (2)                     ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|synchronizer:echo_sync_inst                                             ; synchronizer       ; work         ;
+;    |synchronizer:mode_sync_inst|            ; 1 (1)               ; 2 (2)                     ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|synchronizer:mode_sync_inst                                             ; synchronizer       ; work         ;
+;    |synchronizer:start_measure_sync_inst|   ; 1 (1)               ; 2 (2)                     ; 0                 ; 0          ; 0    ; 0            ; |distance_meter|synchronizer:start_measure_sync_inst                                    ; synchronizer       ; work         ;
++---------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------------------------+--------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------+
+; State Machine - |distance_meter|send_string:send_string_inst|tx_sm ;
++---------------+---------------+---------------+--------------------+
+; Name          ; tx_sm.st_wait ; tx_sm.st_send ; tx_sm.st_idle      ;
++---------------+---------------+---------------+--------------------+
+; tx_sm.st_idle ; 0             ; 0             ; 0                  ;
+; tx_sm.st_send ; 0             ; 1             ; 1                  ;
+; tx_sm.st_wait ; 1             ; 0             ; 1                  ;
++---------------+---------------+---------------+--------------------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------------------------+
+; State Machine - |distance_meter|send_string:send_string_inst|uart_tx:uart_tx_inst|tx_sm          ;
++--------------------+-------------------+--------------------+--------------------+---------------+
+; Name               ; tx_sm.st_stop_bit ; tx_sm.st_data_bits ; tx_sm.st_start_bit ; tx_sm.st_idle ;
++--------------------+-------------------+--------------------+--------------------+---------------+
+; tx_sm.st_idle      ; 0                 ; 0                  ; 0                  ; 0             ;
+; tx_sm.st_start_bit ; 0                 ; 0                  ; 1                  ; 1             ;
+; tx_sm.st_data_bits ; 0                 ; 1                  ; 0                  ; 1             ;
+; tx_sm.st_stop_bit  ; 1                 ; 0                  ; 0                  ; 1             ;
++--------------------+-------------------+--------------------+--------------------+---------------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------+
+; State Machine - |distance_meter|measure_distance:measure_distance_inst|md_sm  ;
++---------------+---------------+---------------+---------------+---------------+
+; Name          ; md_sm.st_done ; md_sm.st_wait ; md_sm.st_trig ; md_sm.st_idle ;
++---------------+---------------+---------------+---------------+---------------+
+; md_sm.st_idle ; 0             ; 0             ; 0             ; 0             ;
+; md_sm.st_trig ; 0             ; 0             ; 1             ; 1             ;
+; md_sm.st_wait ; 0             ; 1             ; 0             ; 1             ;
+; md_sm.st_done ; 1             ; 0             ; 0             ; 1             ;
++---------------+---------------+---------------+---------------+---------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------------------------------------+
+; State Machine - |distance_meter|controller:controller_inst|ctrl_sm                                         ;
++------------------------+-----------------+------------------------+----------------------+-----------------+
+; Name                   ; ctrl_sm.st_send ; ctrl_sm.st_wait_digits ; ctrl_sm.st_measuring ; ctrl_sm.st_idle ;
++------------------------+-----------------+------------------------+----------------------+-----------------+
+; ctrl_sm.st_idle        ; 0               ; 0                      ; 0                    ; 0               ;
+; ctrl_sm.st_measuring   ; 0               ; 0                      ; 1                    ; 1               ;
+; ctrl_sm.st_wait_digits ; 0               ; 1                      ; 0                    ; 1               ;
+; ctrl_sm.st_send        ; 1               ; 0                      ; 0                    ; 1               ;
++------------------------+-----------------+------------------------+----------------------+-----------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                ;
++--------------------------------------------------------------------------+--------------------------------------------------------+
+; Register name                                                            ; Reason for Removal                                     ;
++--------------------------------------------------------------------------+--------------------------------------------------------+
+; send_string:send_string_inst|tx_buf[1][7]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[1][5]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[1][4]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[1][3]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[1][1]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[1][0]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[2][7]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[2][4]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[2][2]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[2][1]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[3][7]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[3][3]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[3][2]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[4][7]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[4][3]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[4][1]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[4][0]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[5][7]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[5][4]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[5][3]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[5][2]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[5][1]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[6][7]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[6][4]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[6][0]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[7][7]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[7][4]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[7][3]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[7][2]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[8][7]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[8][4]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[8][3]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[8][1]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[9][7]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[9][6]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[9][4]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[9][3]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[9][2]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[9][1]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[9][0]                                ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[10][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[10][4]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[10][2]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[10][1]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[11][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[11][3]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[11][2]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[12][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[12][6]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[12][2]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[12][0]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[13][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[13][6]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[13][4]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[13][3]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[13][2]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[13][1]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[13][0]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[14][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[14][6]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[15][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[15][6]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[16][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[16][6]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[17][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[17][6]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[17][4]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[17][0]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[18][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[18][3]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[18][1]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[19][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[19][5]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[19][2]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[20][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[20][4]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[20][3]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[20][2]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[21][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[21][4]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[21][1]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[22][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[22][5]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[22][1]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[23][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[23][6]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[23][5]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[23][4]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[23][1]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[24][7]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[24][6]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[24][5]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[24][4]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[24][2]                               ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[24][0]                               ; Stuck at GND due to stuck port data_in                 ;
+; controller:controller_inst|bin2bcd_12bit_sync:bin2bcd_inst|reg_in[9..11] ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[24][1]                               ; Merged with send_string:send_string_inst|tx_buf[24][3] ;
+; send_string:send_string_inst|tx_buf[24][3]                               ; Merged with send_string:send_string_inst|tx_buf[23][0] ;
+; send_string:send_string_inst|tx_buf[23][0]                               ; Merged with send_string:send_string_inst|tx_buf[23][2] ;
+; send_string:send_string_inst|tx_buf[23][2]                               ; Merged with send_string:send_string_inst|tx_buf[23][3] ;
+; send_string:send_string_inst|tx_buf[23][3]                               ; Merged with send_string:send_string_inst|tx_buf[22][0] ;
+; send_string:send_string_inst|tx_buf[22][0]                               ; Merged with send_string:send_string_inst|tx_buf[22][2] ;
+; send_string:send_string_inst|tx_buf[22][2]                               ; Merged with send_string:send_string_inst|tx_buf[22][3] ;
+; send_string:send_string_inst|tx_buf[22][3]                               ; Merged with send_string:send_string_inst|tx_buf[22][4] ;
+; send_string:send_string_inst|tx_buf[22][4]                               ; Merged with send_string:send_string_inst|tx_buf[22][6] ;
+; send_string:send_string_inst|tx_buf[22][6]                               ; Merged with send_string:send_string_inst|tx_buf[21][0] ;
+; send_string:send_string_inst|tx_buf[21][0]                               ; Merged with send_string:send_string_inst|tx_buf[21][2] ;
+; send_string:send_string_inst|tx_buf[21][2]                               ; Merged with send_string:send_string_inst|tx_buf[21][3] ;
+; send_string:send_string_inst|tx_buf[21][3]                               ; Merged with send_string:send_string_inst|tx_buf[21][5] ;
+; send_string:send_string_inst|tx_buf[21][5]                               ; Merged with send_string:send_string_inst|tx_buf[21][6] ;
+; send_string:send_string_inst|tx_buf[21][6]                               ; Merged with send_string:send_string_inst|tx_buf[20][0] ;
+; send_string:send_string_inst|tx_buf[20][0]                               ; Merged with send_string:send_string_inst|tx_buf[20][1] ;
+; send_string:send_string_inst|tx_buf[20][1]                               ; Merged with send_string:send_string_inst|tx_buf[20][5] ;
+; send_string:send_string_inst|tx_buf[20][5]                               ; Merged with send_string:send_string_inst|tx_buf[20][6] ;
+; send_string:send_string_inst|tx_buf[20][6]                               ; Merged with send_string:send_string_inst|tx_buf[19][0] ;
+; send_string:send_string_inst|tx_buf[19][0]                               ; Merged with send_string:send_string_inst|tx_buf[19][1] ;
+; send_string:send_string_inst|tx_buf[19][1]                               ; Merged with send_string:send_string_inst|tx_buf[19][3] ;
+; send_string:send_string_inst|tx_buf[19][3]                               ; Merged with send_string:send_string_inst|tx_buf[19][4] ;
+; send_string:send_string_inst|tx_buf[19][4]                               ; Merged with send_string:send_string_inst|tx_buf[19][6] ;
+; send_string:send_string_inst|tx_buf[19][6]                               ; Merged with send_string:send_string_inst|tx_buf[17][1] ;
+; send_string:send_string_inst|tx_buf[17][1]                               ; Merged with send_string:send_string_inst|tx_buf[17][2] ;
+; send_string:send_string_inst|tx_buf[17][2]                               ; Merged with send_string:send_string_inst|tx_buf[17][3] ;
+; send_string:send_string_inst|tx_buf[17][3]                               ; Merged with send_string:send_string_inst|tx_buf[17][5] ;
+; send_string:send_string_inst|tx_buf[17][5]                               ; Merged with send_string:send_string_inst|tx_buf[16][4] ;
+; send_string:send_string_inst|tx_buf[16][4]                               ; Merged with send_string:send_string_inst|tx_buf[16][5] ;
+; send_string:send_string_inst|tx_buf[16][5]                               ; Merged with send_string:send_string_inst|tx_buf[15][4] ;
+; send_string:send_string_inst|tx_buf[15][4]                               ; Merged with send_string:send_string_inst|tx_buf[15][5] ;
+; send_string:send_string_inst|tx_buf[15][5]                               ; Merged with send_string:send_string_inst|tx_buf[14][4] ;
+; send_string:send_string_inst|tx_buf[14][4]                               ; Merged with send_string:send_string_inst|tx_buf[14][5] ;
+; send_string:send_string_inst|tx_buf[14][5]                               ; Merged with send_string:send_string_inst|tx_buf[13][5] ;
+; send_string:send_string_inst|tx_buf[13][5]                               ; Merged with send_string:send_string_inst|tx_buf[12][1] ;
+; send_string:send_string_inst|tx_buf[12][1]                               ; Merged with send_string:send_string_inst|tx_buf[12][3] ;
+; send_string:send_string_inst|tx_buf[12][3]                               ; Merged with send_string:send_string_inst|tx_buf[12][4] ;
+; send_string:send_string_inst|tx_buf[12][4]                               ; Merged with send_string:send_string_inst|tx_buf[12][5] ;
+; send_string:send_string_inst|tx_buf[12][5]                               ; Merged with send_string:send_string_inst|tx_buf[11][0] ;
+; send_string:send_string_inst|tx_buf[11][0]                               ; Merged with send_string:send_string_inst|tx_buf[11][1] ;
+; send_string:send_string_inst|tx_buf[11][1]                               ; Merged with send_string:send_string_inst|tx_buf[11][4] ;
+; send_string:send_string_inst|tx_buf[11][4]                               ; Merged with send_string:send_string_inst|tx_buf[11][5] ;
+; send_string:send_string_inst|tx_buf[11][5]                               ; Merged with send_string:send_string_inst|tx_buf[11][6] ;
+; send_string:send_string_inst|tx_buf[11][6]                               ; Merged with send_string:send_string_inst|tx_buf[10][0] ;
+; send_string:send_string_inst|tx_buf[10][0]                               ; Merged with send_string:send_string_inst|tx_buf[10][3] ;
+; send_string:send_string_inst|tx_buf[10][3]                               ; Merged with send_string:send_string_inst|tx_buf[10][5] ;
+; send_string:send_string_inst|tx_buf[10][5]                               ; Merged with send_string:send_string_inst|tx_buf[10][6] ;
+; send_string:send_string_inst|tx_buf[10][6]                               ; Merged with send_string:send_string_inst|tx_buf[9][5]  ;
+; send_string:send_string_inst|tx_buf[9][5]                                ; Merged with send_string:send_string_inst|tx_buf[8][0]  ;
+; send_string:send_string_inst|tx_buf[8][0]                                ; Merged with send_string:send_string_inst|tx_buf[8][2]  ;
+; send_string:send_string_inst|tx_buf[8][2]                                ; Merged with send_string:send_string_inst|tx_buf[8][5]  ;
+; send_string:send_string_inst|tx_buf[8][5]                                ; Merged with send_string:send_string_inst|tx_buf[8][6]  ;
+; send_string:send_string_inst|tx_buf[8][6]                                ; Merged with send_string:send_string_inst|tx_buf[7][0]  ;
+; send_string:send_string_inst|tx_buf[7][0]                                ; Merged with send_string:send_string_inst|tx_buf[7][1]  ;
+; send_string:send_string_inst|tx_buf[7][1]                                ; Merged with send_string:send_string_inst|tx_buf[7][5]  ;
+; send_string:send_string_inst|tx_buf[7][5]                                ; Merged with send_string:send_string_inst|tx_buf[7][6]  ;
+; send_string:send_string_inst|tx_buf[7][6]                                ; Merged with send_string:send_string_inst|tx_buf[6][1]  ;
+; send_string:send_string_inst|tx_buf[6][1]                                ; Merged with send_string:send_string_inst|tx_buf[6][2]  ;
+; send_string:send_string_inst|tx_buf[6][2]                                ; Merged with send_string:send_string_inst|tx_buf[6][3]  ;
+; send_string:send_string_inst|tx_buf[6][3]                                ; Merged with send_string:send_string_inst|tx_buf[6][5]  ;
+; send_string:send_string_inst|tx_buf[6][5]                                ; Merged with send_string:send_string_inst|tx_buf[6][6]  ;
+; send_string:send_string_inst|tx_buf[6][6]                                ; Merged with send_string:send_string_inst|tx_buf[5][0]  ;
+; send_string:send_string_inst|tx_buf[5][0]                                ; Merged with send_string:send_string_inst|tx_buf[5][5]  ;
+; send_string:send_string_inst|tx_buf[5][5]                                ; Merged with send_string:send_string_inst|tx_buf[5][6]  ;
+; send_string:send_string_inst|tx_buf[5][6]                                ; Merged with send_string:send_string_inst|tx_buf[4][2]  ;
+; send_string:send_string_inst|tx_buf[4][2]                                ; Merged with send_string:send_string_inst|tx_buf[4][4]  ;
+; send_string:send_string_inst|tx_buf[4][4]                                ; Merged with send_string:send_string_inst|tx_buf[4][5]  ;
+; send_string:send_string_inst|tx_buf[4][5]                                ; Merged with send_string:send_string_inst|tx_buf[4][6]  ;
+; send_string:send_string_inst|tx_buf[4][6]                                ; Merged with send_string:send_string_inst|tx_buf[3][0]  ;
+; send_string:send_string_inst|tx_buf[3][0]                                ; Merged with send_string:send_string_inst|tx_buf[3][1]  ;
+; send_string:send_string_inst|tx_buf[3][1]                                ; Merged with send_string:send_string_inst|tx_buf[3][4]  ;
+; send_string:send_string_inst|tx_buf[3][4]                                ; Merged with send_string:send_string_inst|tx_buf[3][5]  ;
+; send_string:send_string_inst|tx_buf[3][5]                                ; Merged with send_string:send_string_inst|tx_buf[3][6]  ;
+; send_string:send_string_inst|tx_buf[3][6]                                ; Merged with send_string:send_string_inst|tx_buf[2][0]  ;
+; send_string:send_string_inst|tx_buf[2][0]                                ; Merged with send_string:send_string_inst|tx_buf[2][3]  ;
+; send_string:send_string_inst|tx_buf[2][3]                                ; Merged with send_string:send_string_inst|tx_buf[2][5]  ;
+; send_string:send_string_inst|tx_buf[2][5]                                ; Merged with send_string:send_string_inst|tx_buf[2][6]  ;
+; send_string:send_string_inst|tx_buf[2][6]                                ; Merged with send_string:send_string_inst|tx_buf[1][2]  ;
+; send_string:send_string_inst|tx_buf[1][2]                                ; Merged with send_string:send_string_inst|tx_buf[1][6]  ;
+; send_string:send_string_inst|tx_buf[18][4]                               ; Merged with send_string:send_string_inst|tx_buf[18][5] ;
+; send_string:send_string_inst|tx_buf[18][2]                               ; Merged with send_string:send_string_inst|tx_buf[18][0] ;
+; controller:controller_inst|bin2bcd_12bit_sync:bin2bcd_inst|hunderths[3]  ; Stuck at GND due to stuck port data_in                 ;
+; send_string:send_string_inst|tx_buf[14][3]                               ; Stuck at GND due to stuck port data_in                 ;
+; Total Number of Removed Registers = 181                                  ;                                                        ;
++--------------------------------------------------------------------------+--------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                                      ;
++-------------------------------------------------------------------------+---------------------------+--------------------------------------------+
+; Register name                                                           ; Reason for Removal        ; Registers Removed due to This Register     ;
++-------------------------------------------------------------------------+---------------------------+--------------------------------------------+
+; controller:controller_inst|bin2bcd_12bit_sync:bin2bcd_inst|hunderths[3] ; Stuck at GND              ; send_string:send_string_inst|tx_buf[14][3] ;
+;                                                                         ; due to stuck port data_in ;                                            ;
++-------------------------------------------------------------------------+---------------------------+--------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 221   ;
+; Number of registers using Synchronous Clear  ; 90    ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 201   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 101   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------------------------------------+
+; Inverted Register Statistics                                                   ;
++----------------------------------------------------------------------+---------+
+; Inverted Register                                                    ; Fan out ;
++----------------------------------------------------------------------+---------+
+; send_string:send_string_inst|uart_tx:uart_tx_inst|SER_TX             ; 3       ;
+; synchronizer:mode_sync_inst|SIG_OUT                                  ; 2       ;
+; controller:controller_inst|derivative:mode_derivative_inst|sig_in_d  ; 1       ;
+; send_string:send_string_inst|data_cnt[0]                             ; 21      ;
+; synchronizer:start_measure_sync_inst|SIG_OUT                         ; 2       ;
+; controller:controller_inst|derivative:start_derivative_inst|sig_in_d ; 1       ;
+; synchronizer:mode_sync_inst|sig_in_d                                 ; 1       ;
+; synchronizer:start_measure_sync_inst|sig_in_d                        ; 1       ;
+; Total number of inverted registers = 8                               ;         ;
++----------------------------------------------------------------------+---------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                             ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------------------------------------+
+; 3:1                ; 9 bits    ; 18 LEs        ; 0 LEs                ; 18 LEs                 ; Yes        ; |distance_meter|measure_distance:measure_distance_inst|sensor_driver:sensor_driver_inst|trig_cnt[0]    ;
+; 3:1                ; 22 bits   ; 44 LEs        ; 0 LEs                ; 44 LEs                 ; Yes        ; |distance_meter|measure_distance:measure_distance_inst|sensor_driver:sensor_driver_inst|valid_cnt[20]  ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |distance_meter|measure_distance:measure_distance_inst|sensor_driver:sensor_driver_inst|dist_cnt[4]    ;
+; 3:1                ; 25 bits   ; 50 LEs        ; 0 LEs                ; 50 LEs                 ; Yes        ; |distance_meter|controller:controller_inst|period_cnt[2]                                               ;
+; 4:1                ; 11 bits   ; 22 LEs        ; 0 LEs                ; 22 LEs                 ; Yes        ; |distance_meter|measure_distance:measure_distance_inst|sensor_driver:sensor_driver_inst|half_cm_cnt[9] ;
+; 5:1                ; 13 bits   ; 39 LEs        ; 0 LEs                ; 39 LEs                 ; Yes        ; |distance_meter|measure_distance:measure_distance_inst|sum[2]                                          ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 2 LEs                ; 4 LEs                  ; Yes        ; |distance_meter|controller:controller_inst|digits_cnt[0]                                               ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 3 LEs                ; 6 LEs                  ; Yes        ; |distance_meter|measure_distance:measure_distance_inst|meas_cnt[2]                                     ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |distance_meter|measure_distance:measure_distance_inst|Selector16                                      ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |distance_meter|send_string:send_string_inst|uart_tx:uart_tx_inst|Selector26                           ;
+; 7:1                ; 4 bits    ; 16 LEs        ; 12 LEs               ; 4 LEs                  ; No         ; |distance_meter|controller:controller_inst|Selector3                                                   ;
+; 8:1                ; 2 bits    ; 10 LEs        ; 4 LEs                ; 6 LEs                  ; No         ; |distance_meter|send_string:send_string_inst|uart_tx:uart_tx_inst|Selector27                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: synchronizer:echo_sync_inst ;
++-------------------+-------+----------------------------------------------+
+; Parameter Name    ; Value ; Type                                         ;
++-------------------+-------+----------------------------------------------+
+; sig_in_init_value ; '0'   ; Enumerated                                   ;
++-------------------+-------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: synchronizer:start_measure_sync_inst ;
++-------------------+-------+-------------------------------------------------------+
+; Parameter Name    ; Value ; Type                                                  ;
++-------------------+-------+-------------------------------------------------------+
+; sig_in_init_value ; '1'   ; Enumerated                                            ;
++-------------------+-------+-------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: synchronizer:mode_sync_inst ;
++-------------------+-------+----------------------------------------------+
+; Parameter Name    ; Value ; Type                                         ;
++-------------------+-------+----------------------------------------------+
+; sig_in_init_value ; '1'   ; Enumerated                                   ;
++-------------------+-------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: synchronizer:ave_sel_sync_inst ;
++-------------------+-------+-------------------------------------------------+
+; Parameter Name    ; Value ; Type                                            ;
++-------------------+-------+-------------------------------------------------+
+; sig_in_init_value ; '0'   ; Enumerated                                      ;
++-------------------+-------+-------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: controller:controller_inst|derivative:start_derivative_inst ;
++----------------------+-------+---------------------------------------------------------------------------+
+; Parameter Name       ; Value ; Type                                                                      ;
++----------------------+-------+---------------------------------------------------------------------------+
+; derivate_rising_edge ; false ; Enumerated                                                                ;
+; sig_in_init_value    ; '1'   ; Enumerated                                                                ;
++----------------------+-------+---------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: controller:controller_inst|derivative:mode_derivative_inst ;
++----------------------+-------+--------------------------------------------------------------------------+
+; Parameter Name       ; Value ; Type                                                                     ;
++----------------------+-------+--------------------------------------------------------------------------+
+; derivate_rising_edge ; false ; Enumerated                                                               ;
+; sig_in_init_value    ; '1'   ; Enumerated                                                               ;
++----------------------+-------+--------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: send_string:send_string_inst|uart_tx:uart_tx_inst ;
++----------------+-------+-----------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                  ;
++----------------+-------+-----------------------------------------------------------------------+
+; clocks_per_bit ; 5208  ; Signed Integer                                                        ;
++----------------+-------+-----------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------+
+; Port Connectivity Checks: "hex_to_7seg:hex3_inst" ;
++-----------+-------+----------+--------------------+
+; Port      ; Type  ; Severity ; Details            ;
++-----------+-------+----------+--------------------+
+; shutdownn ; Input ; Info     ; Stuck at VCC       ;
++-----------+-------+----------+--------------------+
+
+
++---------------------------------------------------+
+; Port Connectivity Checks: "hex_to_7seg:hex2_inst" ;
++-----------+-------+----------+--------------------+
+; Port      ; Type  ; Severity ; Details            ;
++-----------+-------+----------+--------------------+
+; shutdownn ; Input ; Info     ; Stuck at VCC       ;
++-----------+-------+----------+--------------------+
+
+
++---------------------------------------------------+
+; Port Connectivity Checks: "hex_to_7seg:hex1_inst" ;
++-----------+-------+----------+--------------------+
+; Port      ; Type  ; Severity ; Details            ;
++-----------+-------+----------+--------------------+
+; shutdownn ; Input ; Info     ; Stuck at VCC       ;
++-----------+-------+----------+--------------------+
+
+
++---------------------------------------------------+
+; Port Connectivity Checks: "hex_to_7seg:hex0_inst" ;
++-----------+-------+----------+--------------------+
+; Port      ; Type  ; Severity ; Details            ;
++-----------+-------+----------+--------------------+
+; shutdownn ; Input ; Info     ; Stuck at VCC       ;
++-----------+-------+----------+--------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "controller:controller_inst|bin2bcd_12bit_sync:bin2bcd_inst"                                 ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port         ; Type   ; Severity ; Details                                                                             ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+; binin[11..9] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; thousands    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 221                         ;
+;     CLR               ; 75                          ;
+;     CLR SCLR          ; 25                          ;
+;     ENA CLR           ; 36                          ;
+;     ENA CLR SCLR      ; 65                          ;
+;     plain             ; 20                          ;
+; arriav_lcell_comb     ; 290                         ;
+;     arith             ; 113                         ;
+;         1 data inputs ; 93                          ;
+;         2 data inputs ; 10                          ;
+;         3 data inputs ; 9                           ;
+;         4 data inputs ; 1                           ;
+;     extend            ; 1                           ;
+;         7 data inputs ; 1                           ;
+;     normal            ; 176                         ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 7                           ;
+;         2 data inputs ; 19                          ;
+;         3 data inputs ; 18                          ;
+;         4 data inputs ; 38                          ;
+;         5 data inputs ; 41                          ;
+;         6 data inputs ; 52                          ;
+; boundary_port         ; 37                          ;
+;                       ;                             ;
+; Max LUT depth         ; 3.40                        ;
+; Average LUT depth     ; 2.12                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+    Info: Processing started: Wed Jul 01 10:47:11 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off distance_meter -c distance_meter
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (12021): Found 2 design units, including 1 entities, in source file /users/mhmad/onedrive/desktop/vhdlmohammad/final_project/src/send_string_forstudents.vhd
+    Info (12022): Found design unit 1: send_string-struct File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/send_string_forstudents.vhd Line: 21
+    Info (12023): Found entity 1: send_string File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/send_string_forstudents.vhd Line: 7
+Info (12021): Found 2 design units, including 1 entities, in source file /users/mhmad/onedrive/desktop/vhdlmohammad/final_project/src/controller.vhd
+    Info (12022): Found design unit 1: controller-rtl File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/controller.vhd Line: 51
+    Info (12023): Found entity 1: controller File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/controller.vhd Line: 30
+Info (12021): Found 2 design units, including 1 entities, in source file /users/mhmad/onedrive/desktop/vhdlmohammad/final_project/src/uart_tx.vhd
+    Info (12022): Found design unit 1: uart_tx-rtl File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/uart_tx.vhd Line: 38
+    Info (12023): Found entity 1: uart_tx File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/uart_tx.vhd Line: 22
+Info (12021): Found 2 design units, including 1 entities, in source file /users/mhmad/onedrive/desktop/vhdlmohammad/final_project/src/hex_to_7seg.vhd
+    Info (12022): Found design unit 1: hex_to_7seg-behave File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/hex_to_7seg.vhd Line: 12
+    Info (12023): Found entity 1: hex_to_7seg File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/hex_to_7seg.vhd Line: 5
+Info (12021): Found 2 design units, including 0 entities, in source file /users/mhmad/onedrive/desktop/vhdlmohammad/final_project/src/distance_meter_pack.vhd
+    Info (12022): Found design unit 1: distance_meter_pack File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter_pack.vhd Line: 5
+    Info (12022): Found design unit 2: distance_meter_pack-body File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter_pack.vhd Line: 90
+Info (12021): Found 2 design units, including 1 entities, in source file /users/mhmad/onedrive/desktop/vhdlmohammad/final_project/src/bin2bcd_12bit_sync.vhd
+    Info (12022): Found design unit 1: bin2bcd_12bit_sync-Behavioral File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/bin2bcd_12bit_sync.vhd Line: 26
+    Info (12023): Found entity 1: bin2bcd_12bit_sync File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/bin2bcd_12bit_sync.vhd Line: 15
+Info (12021): Found 2 design units, including 1 entities, in source file /users/mhmad/onedrive/desktop/vhdlmohammad/final_project/src/synchronizer.vhd
+    Info (12022): Found design unit 1: synchronizer-behave File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/synchronizer.vhd Line: 17
+    Info (12023): Found entity 1: synchronizer File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/synchronizer.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file /users/mhmad/onedrive/desktop/vhdlmohammad/final_project/src/sensor_driver.vhd
+    Info (12022): Found design unit 1: sensor_driver-rtl File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/sensor_driver.vhd Line: 42
+    Info (12023): Found entity 1: sensor_driver File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/sensor_driver.vhd Line: 27
+Info (12021): Found 2 design units, including 1 entities, in source file /users/mhmad/onedrive/desktop/vhdlmohammad/final_project/src/distance_meter.vhd
+    Info (12022): Found design unit 1: distance_meter-struct File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter.vhd Line: 46
+    Info (12023): Found entity 1: distance_meter File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter.vhd Line: 25
+Info (12021): Found 2 design units, including 1 entities, in source file /users/mhmad/onedrive/desktop/vhdlmohammad/final_project/src/derivative.vhd
+    Info (12022): Found design unit 1: derivative-behave File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/derivative.vhd Line: 18
+    Info (12023): Found entity 1: derivative File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/derivative.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file /users/mhmad/onedrive/desktop/vhdlmohammad/final_project/src/measure_distance.vhd
+    Info (12022): Found design unit 1: measure_distance-rtl File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/measure_distance.vhd Line: 39
+    Info (12023): Found entity 1: measure_distance File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/measure_distance.vhd Line: 23
+Info (12127): Elaborating entity "distance_meter" for the top level hierarchy
+Info (12128): Elaborating entity "synchronizer" for hierarchy "synchronizer:echo_sync_inst" File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter.vhd Line: 139
+Info (12128): Elaborating entity "synchronizer" for hierarchy "synchronizer:start_measure_sync_inst" File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter.vhd Line: 150
+Info (12128): Elaborating entity "controller" for hierarchy "controller:controller_inst" File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter.vhd Line: 186
+Info (12128): Elaborating entity "derivative" for hierarchy "controller:controller_inst|derivative:start_derivative_inst" File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/controller.vhd Line: 100
+Info (12128): Elaborating entity "bin2bcd_12bit_sync" for hierarchy "controller:controller_inst|bin2bcd_12bit_sync:bin2bcd_inst" File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/controller.vhd Line: 225
+Info (12128): Elaborating entity "measure_distance" for hierarchy "measure_distance:measure_distance_inst" File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter.vhd Line: 204
+Info (12128): Elaborating entity "sensor_driver" for hierarchy "measure_distance:measure_distance_inst|sensor_driver:sensor_driver_inst" File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/measure_distance.vhd Line: 71
+Info (12128): Elaborating entity "send_string" for hierarchy "send_string:send_string_inst" File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter.vhd Line: 216
+Info (12128): Elaborating entity "uart_tx" for hierarchy "send_string:send_string_inst|uart_tx:uart_tx_inst" File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/send_string_forstudents.vhd Line: 147
+Info (12128): Elaborating entity "hex_to_7seg" for hierarchy "hex_to_7seg:hex0_inst" File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter.vhd Line: 232
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "NUM_ONES[0]" is stuck at GND File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter.vhd Line: 37
+    Warning (13410): Pin "NUM_ONES[3]" is stuck at GND File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter.vhd Line: 37
+    Warning (13410): Pin "NUM_ONES[5]" is stuck at GND File: C:/Users/mhmad/OneDrive/Desktop/vhdlmohammad/final_project/src/distance_meter.vhd Line: 37
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 372 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 6 input pins
+    Info (21059): Implemented 31 output pins
+    Info (21061): Implemented 335 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 4849 megabytes
+    Info: Processing ended: Wed Jul 01 10:47:21 2026
+    Info: Elapsed time: 00:00:10
+    Info: Total CPU time (on all processors): 00:00:16
+
+
